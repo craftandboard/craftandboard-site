@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<div class="wrap">
+  <div class="crumb"><a href="/">Home</a> › Hardware</div>
+  <div class="sec-h"><h2>Hardware</h2><span class="mute"><%= shown.length %> product<%= shown.length === 1 ? '' : 's' %> · prices are per pack</span></div>
+  <% if (aisles.length > 1) { %>
+  <div class="pills">
+    <a class="pill<%= !want ? ' on' : '' %>" href="/hardware">All</a>
+    <% aisles.forEach(function (a) { %><a class="pill<%= want === a.key ? ' on' : '' %>" href="/hardware?aisle=<%= a.key %>"><%= a.label %></a><% }) %>
+  </div>
+  <% } %>
+  <% if (shown.length) { %>
+    <div class="grid"><% shown.forEach(function (p) { %><%- include('partials/card', { p: p }) %><% }) %></div>
+  <% } else { %>
+    <div class="empty"><h2>Nothing here yet.</h2><p class="mute"><a href="/hardware">See all hardware</a></p></div>
+  <% } %>
+</div>
+<%- include('partials/foot') %>

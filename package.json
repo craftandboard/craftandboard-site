@@ -1,31 +1,16 @@
 {
-  "name": "craft-and-board",
+  "name": "craftandboard-site",
   "private": true,
-  "packageManager": "pnpm@9.15.5",
+  "type": "module",
+  "description": "craftandboard.com — the Craft & Board store. Its own company and codebase; reads products from FieldMetriQ through a Connect key.",
+  "engines": { "node": ">=20" },
   "scripts": {
-    "dev:web": "./scripts/pnpm --filter web dev",
-    "dev:api": "./scripts/pnpm --filter api dev",
-    "dev:worker": "./scripts/pnpm --filter worker dev",
-    "dev": "concurrently -n web,api,worker -c green,blue,yellow \"./scripts/pnpm dev:web\" \"./scripts/pnpm dev:api\" \"./scripts/pnpm dev:worker\"",
-    "build": "./scripts/pnpm -r build",
-    "lint": "./scripts/pnpm -r lint",
-    "format": "prettier --write .",
-    "prisma:generate": "prisma generate",
-    "build:api": "NODE_ENV=development ./scripts/pnpm install --frozen-lockfile && node node_modules/prisma/build/index.js generate --schema prisma/schema.prisma && ./scripts/pnpm --filter api... build",
-    "start:api": "./scripts/pnpm --filter api start",
-    "prisma:migrate:dev": "prisma migrate dev --schema prisma/schema.prisma",
-    "db:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d",
-    "db:down": "docker compose -f infrastructure/docker/docker-compose.yml down",
-    "hq:seed": "./scripts/pnpm --filter api exec tsx ../../prisma/seed-hq.ts"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
-    "prisma": "^6.5.0",
-    "@prisma/client": "^6.5.0"
-  },
-  "devDependencies": {
-    "@types/node": "^24.0.0",
-    "concurrently": "^9.1.2",
-    "prettier": "^3.5.3",
-    "typescript": "^5.8.2"
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
   }
 }

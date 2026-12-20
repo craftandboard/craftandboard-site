@@ -1,0 +1,29 @@
+<%- include('partials/head') %>
+<div class="wrap">
+  <div class="crumb"><a href="/">Home</a> › <a href="/hardware">Hardware</a> › <a href="/hardware?aisle=<%= p.aisle.key %>"><%= p.aisle.label %></a></div>
+  <div class="pg" data-product data-variants="<%= JSON.stringify(p.variants.map(function (v) { return { sku: v.sku, label: v.label, finish: v.options.finish || '', price: v.price, stock: v.stock.text, tone: v.stock.tone }; })) %>">
+    <div class="gal"><img src="<%= p.img %>" alt="<%= p.name %>" width="720" height="460"></div>
+    <div class="pd">
+      <h1><%= p.title %></h1>
+      <div class="mute"><%= p.packLabel %></div>
+      <div class="price big" data-price><%= p.variants[0].price %></div>
+      <div class="stock stock--<%= p.variants[0].stock.tone %>" data-stock><%= p.variants[0].stock.text %></div>
+      <% if (p.variants.length > 1) { %>
+        <div class="lab"><%= p.finishes.length === p.variants.length ? 'FINISH' : 'CHOOSE' %></div>
+        <div class="pills" data-pick>
+          <% p.variants.forEach(function (v, i) { %><button type="button" class="pill<%= i === 0 ? ' on' : '' %>" data-sku="<%= v.sku %>"><% if (FINISH_HEX[v.options.finish]) { %><span class="dot" style="--c: <%= FINISH_HEX[v.options.finish] %>"></span><% } %><%= v.label %></button><% }) %>
+        </div>
+      <% } %>
+      <div class="lab">HOW MANY</div>
+      <div class="row">
+        <div class="qty"><button type="button" data-qty="-1" aria-label="One less">−</button><span data-qty-n>1</span><button type="button" data-qty="1" aria-label="One more">+</button></div>
+        <button type="button" class="btn btn-dark" data-add data-sku="<%= p.variants[0].sku %>">Add to cart</button>
+      </div>
+      <div class="added" data-added hidden>Added. <a href="/cart">See your cart</a></div>
+      <% if (p.includes.length) { %><div class="lab">IN THE BOX</div><ul class="bul"><% p.includes.forEach(function (i) { %><li><%= i.qty %> × <%= i.name %></li><% }) %></ul><% } %>
+      <% if (p.description) { %><p><%= p.description %></p><% } %>
+      <% if (p.bullets.length) { %><ul class="bul"><% p.bullets.forEach(function (b) { %><li><% if (b.head) { %><b><%= b.head %>.</b> <% } %><%= b.body %></li><% }) %></ul><% } %>
+    </div>
+  </div>
+</div>
+<%- include('partials/foot') %>

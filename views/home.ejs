@@ -1,0 +1,37 @@
+<%- include('partials/head') %>
+<section class="hero"><div class="hero-in">
+  <div>
+    <div class="kick">FINISH HARDWARE · MADE BY A FINISH CARPENTER IN HENDERSON, NV</div>
+    <h1>The details that finish a house.</h1>
+    <p>Acorn nuts, clavos, straps and plates for beams, barn doors, mantels and garage doors. Everything threads onto one system, in six finishes.</p>
+    <div class="row"><a class="btn btn-light" href="/hardware">Shop hardware</a></div>
+  </div>
+  <img class="hero-img" src="/img/hero.jpg" alt="Craft and Board in wooden letters on a white oak floating shelf" width="1500" height="400">
+</div></section>
+
+<% if (aisles.length) { %>
+<div class="wrap">
+  <div class="sec-h"><h2>Shop by part</h2><span class="mute">Hardware only for now.</span></div>
+  <div class="grid">
+    <% aisles.forEach(function (a) { %>
+      <a class="card" href="/hardware?aisle=<%= a.key %>"><img src="/img/<%= a.img %>" alt="" loading="lazy" width="720" height="460"><div class="b"><b><%= a.label %></b><span class="mute"><%= a.count %> product<%= a.count === 1 ? '' : 's' %></span></div></a>
+    <% }) %>
+  </div>
+</div>
+<% } else { %>
+<div class="wrap"><div class="empty"><h2>The shop opens soon.</h2><p class="mute">We're stocking the shelves. Check back shortly.</p></div></div>
+<% } %>
+
+<div class="wrap">
+  <div class="trust">
+    <div><b>One thread, every part</b><span class="mute">Every head, plug and plate uses the same 5/8-11 thread. Change the look without changing the install.</span></div>
+    <div><b>Made and checked in our shop</b><span class="mute">Made, finished and boxed in Henderson, NV.</span></div>
+    <div><b>Ships fast</b><span class="mute">Each product shows what's ready to ship today.</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sec-h"><h2>Six finishes</h2><span class="mute">Matched across every part.</span></div>
+  <div class="fin"><% Object.keys(FINISH_HEX).forEach(function (f) { %><div class="fin-i"><span class="dot dot--lg" style="--c: <%= FINISH_HEX[f] %>"></span><%= f %></div><% }) %></div>
+</div>
+<%- include('partials/foot') %>

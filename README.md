@@ -17,3 +17,12 @@ Open http://localhost:3000
 
 - `FIELDMETRIQ_KEY` — the key from FieldMetriQ. Never put it in the browser or in git.
 - `FIELDMETRIQ_API` — optional, defaults to https://fieldmetriq.com/api/connect/v1
+
+## Checkout (STORE-2)
+
+Checkout runs on Craft & Board's own Stripe account. It stays off ("Checkout opens soon") until all three are set in Railway: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `DATABASE_URL`.
+
+- `POST /checkout` — cart (SKUs + quantities only) → Stripe Checkout page. Prices come from the catalog.
+- `POST /stripe/webhook` — Stripe event `checkout.session.completed`; signature checked.
+- `GET /thanks` — order confirmation; clears the cart.
+- Paid orders sit in table `cb_order` and are sent to FieldMetriQ (`POST /api/connect/v1/orders`, Idempotency-Key = order number) every 3 minutes until FieldMetriQ accepts them. Only the ship-to goes over — no card, no email.

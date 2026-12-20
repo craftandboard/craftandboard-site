@@ -31,7 +31,7 @@ test("words: never says how it's made; only today / only N left / 3–5 days", (
   assert.deepEqual([34, 10, 9, 1, 0, null].map((n) => stockLine(n).text), ["Ready to ship today", "Ready to ship today", "Only 9 left", "Only 1 left", "Ships in 3–5 days", "Ships in 3–5 days"]);
   assert.equal(money(2499), "$24.99"); assert.equal(money(123456), "$1,234.56");
   assert.equal(aisleFor({ kind: "kit" }).key, "kits"); assert.equal(aisleFor({ name: "Clavo, 1-1/2 in" }).key, "clavos");
-  const views = ["home", "aisle", "product", "cart", "notfound"].map((v) => fs.readFileSync(new URL(`../views/${v}.ejs`, import.meta.url), "utf8")).join("\n");
+  const views = ["home", "aisle", "product", "cart", "notfound", "thanks"].map((v) => fs.readFileSync(new URL(`../views/${v}.ejs`, import.meta.url), "utf8")).join("\n");
   assert.ok(!/print/i.test(views + fs.readFileSync(new URL("../src/present.js", import.meta.url), "utf8").replace(/\/\/.*$/gm, "")), "no printer talk anywhere a shopper can see");
   assert.ok(!/\b4[ -]pack/i.test(views));
 });

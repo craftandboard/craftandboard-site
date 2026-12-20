@@ -1,0 +1,26 @@
+<%- include('partials/head') %>
+<div class="wrap narrow">
+  <% if (order && order.status === 'paid') { %>
+  <span data-clear-cart hidden></span>
+  <h2>Thank you — order <%= order.number %> is in.</h2>
+  <p>We'll email a receipt<% if (order.email) { %> to <b><%= order.email %></b><% } %>, then a tracking number when it ships.</p>
+  <div class="tot">
+    <% order.lines.forEach(function (l) { %>
+    <div class="r"><span><%= l.qty %> × <%= l.name %> · <%= l.label %> · <%= l.packQty %> pack</span><b><%= money(l.priceCents * l.qty) %></b></div>
+    <% }) %>
+    <div class="r mute"><span>Shipping</span><span><%= money(order.shippingCents || 0) %></span></div>
+    <% if (order.taxCents) { %><div class="r mute"><span>Tax</span><span><%= money(order.taxCents) %></span></div><% } %>
+    <div class="r"><span><b>Total</b></span><b><%= money(order.totalCents || 0) %></b></div>
+  </div>
+  <% if (order.shipName) { %><p class="mute">Ships to <%= order.shipName %><% if (order.ship && order.ship.city) { %>, <%= order.ship.city %>, <%= order.ship.state %><% } %>.</p><% } %>
+  <p>Made, finished and boxed in Henderson, NV.</p>
+  <% } else if (order) { %>
+  <h2>We're confirming your payment.</h2>
+  <p>This takes a moment. Refresh this page, or watch for the receipt email.</p>
+  <% } else { %>
+  <h2>Thank you.</h2>
+  <p>If you just checked out, your receipt is on its way by email.</p>
+  <% } %>
+  <p><a class="btn btn-dark" href="/hardware">Keep shopping</a></p>
+</div>
+<%- include('partials/foot') %>

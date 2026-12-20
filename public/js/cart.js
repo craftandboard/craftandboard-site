@@ -58,6 +58,21 @@
         document.querySelector("[data-cart-total]").hidden = !kept.length;
       }).catch(function () { box.innerHTML = '<p class="mute">Couldn\'t load prices. Refresh to try again.</p>'; });
     }
+    var go = document.querySelector("[data-checkout]");
+    if (go) go.addEventListener("click", function () {
+      var msg = document.querySelector("[data-checkout-msg]");
+      go.disabled = true; go.textContent = "Opening checkout…"; msg.hidden = true;
+      fetch("/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ cart: read() }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (x) {
+          if (x.ok && x.d.url) { location.href = x.d.url; return; }
+          throw new Error(x.d && x.d.message);
+        })
+        .catch(function (err) {
+          msg.textContent = (err && err.message) || "Checkout didn't open. Try again in a minute."; msg.hidden = false;
+          go.disabled = false; go.textContent = "Check out";
+        });
+    });
     box.addEventListener("click", function (e) {
       var r = e.target.closest("[data-remove]");
       if (r) { write(read().filter(function (l) { return l.sku !== r.getAttribute("data-remove"); })); draw(); }
@@ -65,5 +80,7 @@
     draw();
   }
 
-  document.addEventListener("DOMContentLoaded", function () { count(); product(); cart(); });
+  function thanks() { if (document.querySelector("[data-clear-cart]")) write([]); }
+
+  document.addEventListener("DOMContentLoaded", function () { thanks(); count(); product(); cart(); });
 })();

@@ -4,8 +4,15 @@
   <div data-cart-lines><p class="mute">Loading…</p></div>
   <div class="tot" data-cart-total hidden>
     <div class="r"><span>Subtotal</span><b data-subtotal></b></div>
-    <div class="r mute"><span>Shipping and tax</span><span>figured at checkout</span></div>
+    <div class="r mute"><span>Tax</span><span>figured at checkout</span></div>
+    <div class="r mute"><span>Shipping</span><span>$7.95 · free over $75</span></div>
+    <% if (checkoutOn) { %>
+    <button class="btn btn-dark btn-wide" data-checkout>Check out</button>
+    <p class="note" data-checkout-msg hidden></p>
+    <p class="note mute">Secure checkout by Stripe. Cards, Apple Pay and Google Pay.</p>
+    <% } else { %>
     <p class="note">Checkout opens soon. Your cart is saved on this device.</p>
+    <% } %>
   </div>
 </div>
 <%- include('partials/foot') %>
